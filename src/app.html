@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Inline script to prevent theme flash
+			(function() {
+				try {
+					const savedTheme = localStorage.getItem('theme');
+					if (savedTheme) {
+						document.documentElement.setAttribute('data-theme', savedTheme);
+					} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+						document.documentElement.setAttribute('data-theme', 'minty-dark');
+					} else {
+						document.documentElement.setAttribute('data-theme', 'minty-light');
+					}
+				} catch (e) {}
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

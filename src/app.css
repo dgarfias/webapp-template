@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@import "@fontsource/outfit";
+@import "@fontsource/noto-sans";
+
+@theme {
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom "minty" light theme with modern rounded styling */
+@plugin "daisyui/theme" {
+  name: "minty-light";
+  default: true;
+  --color-primary: oklch(75% 0.18 165);
+  --color-primary-content: oklch(20% 0.05 165);
+  --color-secondary: oklch(65% 0.15 200);
+  --color-accent: oklch(70% 0.15 165);
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(96% 0.01 240);
+  --color-base-300: oklch(92% 0.02 240);
+  --color-base-content: oklch(20% 0.02 200);
+  
+  /* Modern Rounded Corners */
+  --rounded-box: 1rem;
+  --rounded-btn: 0.75rem;
+  --rounded-badge: 2rem;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+}
+
+/* Custom "minty" dark theme with modern rounded styling */
+@plugin "daisyui/theme" {
+  name: "minty-dark";
+  --color-primary: oklch(70% 0.15 165);
+  --color-primary-content: oklch(15% 0.05 165);
+  --color-base-100: oklch(14% 0.01 240);
+  --color-base-200: oklch(10% 0.01 240);
+  --color-base-300: oklch(8% 0.01 240);
+  --color-base-content: oklch(90% 0.02 200);
+  
+  /* Modern Rounded Corners */
+  --rounded-box: 1rem;
+  --rounded-btn: 0.75rem;
+  --rounded-badge: 2rem;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+}
+
+:root {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+}
+
+@layer utilities {
+  .btn-ghost {
+    @apply bg-transparent border-transparent shadow-none hover:bg-base-content/10;
+  }
+  
+  /* Solid panel utilities (no glass effect) */
+  .glass-panel {
+    @apply bg-base-100 border border-base-content/10 shadow-sm;
+  }
+
+  .glass-sidebar {
+    @apply bg-base-200 border-r border-base-content/10;
+  }
+  
+  /* Solid card variant */
+  .card.glass-effect {
+    @apply bg-base-100 border border-base-content/10;
+  }
+  
+  .card {
+    @apply border border-base-content/5 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+}
